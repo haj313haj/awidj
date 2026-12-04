@@ -1,0 +1,1104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قواعد الوحدة الثانية - الثالث المتوسط | الأستاذ طه نعمت</title>
+    <!-- استيراد خط تجوال وخط Inter للنصوص الإنجليزية -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        arabic: ['Tajawal', 'sans-serif'],
+                        english: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        darkbg: '#0b0f19',
+                        darkcard: '#111827',
+                        darkborder: '#1f2937',
+                        accent: '#3b82f6',
+                        accentHover: '#2563eb',
+                        gold: '#f59e0b',
+                        emerald: '#10b981'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        .en-text {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            display: inline-block;
+        }
+        .en-block {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            text-align: left;
+        }
+        /* تخصيص شريط التمرير */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #374151;
+        }
+        .formula-box {
+            background: linear-gradient(145deg, #161f33 0%, #0f1523 100%);
+            border-right: 4px solid #3b82f6;
+        }
+        .ministerial-card {
+            background: #131b2e;
+            border: 1px solid #1e293b;
+            transition: all 0.2s ease;
+        }
+        .ministerial-card:hover {
+            border-color: #3b82f6;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-darkbg text-gray-100 antialiased selection:bg-blue-500 selection:text-white">
+
+    <!-- الشريط العلوي -->
+    <header class="sticky top-0 z-40 bg-darkcard/90 backdrop-blur-md border-b border-darkborder shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <!-- زر القائمة للموبايل -->
+                <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 focus:outline-none">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 flex items-center justify-center font-bold text-white shadow-md shadow-blue-500/20 en-text">
+                        U2
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold text-white leading-tight">قواعد الوحدة الثانية (Unit Two)</h1>
+                        <p class="text-xs text-gray-400">الصف الثالث المتوسط • إعداد الأستاذ طه نعمت</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شريط البحث السريع -->
+            <div class="hidden sm:flex items-center relative w-64 md:w-80">
+                <input type="text" id="searchInput" placeholder="ابحث عن قاعدة أو مثال وزاري..." 
+                    class="w-full bg-gray-900/90 border border-gray-700 text-sm rounded-xl pr-10 pl-4 py-2 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition">
+                <svg class="w-4 h-4 text-gray-400 absolute right-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+        </div>
+    </header>
+
+    <!-- الحاوية الرئيسية -->
+    <div class="flex-1 max-w-7xl w-full mx-auto flex relative">
+        
+        <!-- القائمة الجانبية (الأقسام الثمانية) -->
+        <aside id="sidebar" class="fixed inset-y-0 right-0 z-30 w-72 bg-darkcard border-l border-darkborder transform translate-x-full lg:translate-x-0 lg:static lg:block transition-transform duration-300 ease-in-out flex flex-col h-[calc(100vh-4rem)] lg:sticky lg:top-16">
+            <div class="p-4 border-b border-darkborder flex items-center justify-between">
+                <span class="text-sm font-bold text-blue-400 flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                    أقسام القواعد (8 مواضيع)
+                </span>
+                <button id="closeSidebarBtn" class="lg:hidden text-gray-400 hover:text-white p-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <!-- قائمة المواضيع -->
+            <nav id="topicsNav" class="flex-1 overflow-y-auto p-3 space-y-2">
+                <!-- يتم توليد الأزرار برمجياً -->
+            </nav>
+
+            <!-- شريط التقدم -->
+            <div class="p-4 border-t border-darkborder bg-gray-900/50">
+                <div class="flex justify-between text-xs text-gray-400 mb-1.5">
+                    <span>الموضوع الحالي</span>
+                    <span id="progressText" class="font-bold text-blue-400">1 / 8</span>
+                </div>
+                <div class="w-full bg-gray-800 rounded-full h-2 overflow-hidden">
+                    <div id="progressBar" class="bg-blue-500 h-2 rounded-full transition-all duration-300" style="width: 12.5%"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- خلفية معتمة للموبايل عند فتح القائمة -->
+        <div id="sidebarOverlay" class="fixed inset-0 bg-black/60 z-20 hidden lg:hidden backdrop-blur-xs"></div>
+
+        <!-- منطقة عرض المحتوى التفاعلي -->
+        <main class="flex-1 p-4 sm:p-6 lg:p-8 overflow-x-hidden">
+            
+            <!-- شريط بحث للموبايل -->
+            <div class="sm:hidden mb-4 relative">
+                <input type="text" id="mobileSearchInput" placeholder="ابحث عن قاعدة أو مثال..." 
+                    class="w-full bg-darkcard border border-gray-700 text-sm rounded-xl pr-10 pl-4 py-2.5 text-gray-200 placeholder-gray-500 focus:outline-none focus:border-blue-500">
+                <svg class="w-4 h-4 text-gray-400 absolute right-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                </svg>
+            </div>
+
+            <!-- شريط التنقل العلوي السريع (أرقام الأقسام) -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-3 mb-6 border-b border-darkborder no-scrollbar" id="topStepPills">
+                <!-- أزرار سريعة 1 إلى 8 -->
+            </div>
+
+            <!-- حاوية محتوى الدرس -->
+            <div id="lessonContainer" class="space-y-6">
+                <!-- يتم حقن محتوى الموضوع المختار هنا -->
+            </div>
+
+            <!-- أزرار التنقل بين الأقسام (السابق / التالي) -->
+            <div class="mt-10 pt-6 border-t border-darkborder flex flex-col sm:flex-row items-center justify-between gap-4">
+                <button id="prevBtn" onclick="navigateTopic(-1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-darkcard hover:bg-gray-800 border border-gray-700 text-gray-200 font-bold transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                    <span>الموضوع السابق</span>
+                </button>
+
+                <span id="bottomIndicator" class="text-sm text-gray-400 font-medium"></span>
+
+                <button id="nextBtn" onclick="navigateTopic(1)" class="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold shadow-lg shadow-blue-600/20 transition disabled:opacity-40 disabled:cursor-not-allowed">
+                    <span>الموضوع التالي</span>
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- رسالة منبثقة للنسخ (Toast) -->
+    <div id="copyToast" class="fixed bottom-5 left-5 z-50 bg-emerald-600 text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-sm font-bold transform translate-y-20 opacity-0 transition-all duration-300">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+        <span>تم نسخ النص بنجاح!</span>
+    </div>
+
+    <script>
+        // قاعدة البيانات الكاملة لجميع مواضيع القواعد الثمانية نصاً من الملزمة مع الحلول المباشرة
+        const grammarTopics = [
+            {
+                id: 1,
+                titleAr: "التحدث عن الرغبة وعدم الرغبة",
+                titleEn: "Talking about your likes and dislikes",
+                pages: "صفحة 30 الى 32",
+                lesson: "Lesson 1",
+                sections: [
+                    {
+                        heading: "1. التحدث عن أشياء نحبها (Like)",
+                        rules: [
+                            {
+                                label: "قاعدة المثبت (Affirmative)",
+                                formula: "فاعل + love / enjoy / like (s) + فعل ينتهي بـ (ing) أو اسم",
+                                examples: [
+                                    { en: "I like eating fish.", ar: "أنا أحب أكل السمك." },
+                                    { en: "We enjoy watching a film.", ar: "نحن نستمتع بمشاهدة فلم." },
+                                    { en: "I love playing football.", ar: "أنا أحب لعب كرة القدم." }
+                                ]
+                            },
+                            {
+                                label: "النفي (Negative)",
+                                note: "عند النفي نضع (don't / doesn't) قبل (love, enjoy, like) ونحذف (s) الشخص الثالث إن وجدت.",
+                                examples: [
+                                    { q: "Sally enjoys cooking. (negative)", a: "Sally doesn't enjoy cooking." }
+                                ]
+                            },
+                            {
+                                label: "السؤال (Question)",
+                                formula: "Do / Does + فاعل + love / enjoy / like + فعل ينتهي بـ (ing) أو اسم + ?",
+                                examples: [
+                                    { q: "Huda likes swimming. (Question)", a: "Does Huda like swimming?" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        heading: "2. التحدث عن أشياء لا نحبها (Dislike)",
+                        rules: [
+                            {
+                                label: "قاعدة المثبت (Affirmative)",
+                                formula: "فاعل + hate / don't like / dislike + فعل ينتهي بـ (ing) أو اسم",
+                                examples: [
+                                    { en: "You don't like reading novels.", ar: "أنت لا تحب قراءة الروايات." },
+                                    { en: "I hate spiders.", ar: "أنا أكره العناكب." },
+                                    { en: "He hates sleeping late.", ar: "هو يكره النوم متأخراً." },
+                                    { en: "I dislike bats.", ar: "أنا أكره الخفافيش." }
+                                ]
+                            },
+                            {
+                                label: "النفي (Negative)",
+                                note: "عند النفي نضع (don't / doesn't) قبل (hate) ونحذف (s).",
+                                examples: [
+                                    { q: "Sally hates cooking. (negative)", a: "Sally doesn't hate cooking." }
+                                ]
+                            },
+                            {
+                                label: "السؤال (Question)",
+                                formula: "Do / Does + فاعل + hate + فعل ينتهي بـ (ing) أو اسم + ?",
+                                examples: [
+                                    { q: "John hates shopping. (Question)", a: "Does John hate shopping?" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظة: يأتي بعد هذه الأفعال (love, enjoy, like, hate, dislike) فعل ينتهي بـ (ing) أو اسم.",
+                    "ملاحظة: يأتي السؤال بالصيغ التالية: (Express your like... / Express your dislike... / Express your disagreement...) حيث نجد الكلمة والعبارة التي نستخدمها بعد كلمة (concerning) في أغلب الأحيان."
+                ],
+                ministerialExamples: [
+                    { q: "I love ........ matches on TV. (watch, watching, to watch)", a: "watching" },
+                    { q: "We enjoy ........ near the beach. (a. camping b. camped c. to camp)", a: "a. camping" },
+                    { q: "I don't like (listen) to pop music. (correct)", a: "I don't like listening to pop music." },
+                    { q: "I don't like (fish). (correct the verb)", a: "I don't like fishing." },
+                    { q: "Express your like concerning coffee. (use: like)", a: "I like coffee." },
+                    { q: "Express your dislike concerning flies.", a: "I hate flies." },
+                    { q: "Talk about your dislike concerning hot water. (use: don't like)", a: "I don't like hot water." },
+                    { q: "Express your dislike concerning spiders.", a: "I hate spiders." },
+                    { q: "Express your disagreement with attitudes concerning spiders.", a: "I hate spiders." },
+                    { q: "Huda enjoys playing tennis. (negative)", a: "Huda doesn't enjoy playing tennis." }
+                ]
+            },
+            {
+                id: 2,
+                titleAr: "التعبير عن التفضيل",
+                titleEn: "Expressing Preference",
+                pages: "صفحة 33 الى 34",
+                lesson: "Lesson 2",
+                sections: [
+                    {
+                        heading: "صيغ التعبير عن التفضيل",
+                        rules: [
+                            {
+                                label: "الصيغة الأولى (تأخذ to + فعل مجرد)",
+                                formula: "I'd love / I'd like + to + فعل مجرد + تكملة",
+                                examples: [
+                                    { en: "I'd love to go to the beach.", ar: "أود الذهاب إلى الشاطئ." },
+                                    { en: "I'd like to visit the museum.", ar: "أود زيارة المتحف." }
+                                ]
+                            },
+                            {
+                                label: "الصيغة الثانية (تأخذ فعل مجرد مباشرة بدون to)",
+                                formula: "I'd rather + فعل مجرد + تكملة",
+                                examples: [
+                                    { en: "I'd rather go to the mall.", ar: "أفضل الذهاب إلى المول." }
+                                ]
+                            },
+                            {
+                                label: "السؤال عن المفضل (Favourite)",
+                                formula: "I like + الشيء المفضل المذكور في السؤال",
+                                examples: [
+                                    { q: "What's your favourite colour? (Express your preference using: white)", a: "I like white." },
+                                    { q: "What's your favourite hobby? (Express your preference. Use 'fishing')", a: "I like fishing." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظة: للموافقة على التفضيل (agree / accept) نستخدم أحد العبارتين: (Yes, I agree) أو (Yes, I'd love to).",
+                    "ملاحظة: عند وجود كلمة (I like ... Do you? I prefer ...) نستخدم الصيغة: (I don't. I prefer + الشيء البديل)."
+                ],
+                ministerialExamples: [
+                    { q: "I like horror stories. Do you? ........ I prefer ........ (Complete: preference)", a: "I don't. I prefer happy stories." },
+                    { q: "I like green colour. Do you? ........ I prefer ........ (Complete: preference)", a: "I don't. I prefer white." },
+                    { q: "I like swimming, do you? ........ I prefer ........ (Complete the preference, use 'tennis')", a: "I don't. I prefer tennis." },
+                    { q: "Use (I'd love .......) to express your preference concerning playing tennis.", a: "I'd love to play tennis." },
+                    { q: "I'd rather (helping / help / to help) my mother in the kitchen.", a: "help" },
+                    { q: "I'd rather (go, gone, to go) to the beach and play football.", a: "go" },
+                    { q: "I'd rather (stay / stayed / to stay) at home because of the coldness.", a: "stay" },
+                    { q: "(watch a film). (Expressing preferences using: I'd rather)", a: "I'd rather watch a film." },
+                    { q: "I would like (going, go, to go) to the park this afternoon.", a: "to go" },
+                    { q: "My favorite game is football. Agree to his preference.", a: "Yes, I agree." },
+                    { q: "I'd rather ........ to the fun fair. (a. to go b. go c. going)", a: "b. go" },
+                    { q: "Express your preference concerning going to the mall. (Use: I'd love to)", a: "I'd love to go to the mall." },
+                    { q: "I like playing football. Do you .......? I prefer ........ (Complete. Use: 'tennis')", a: "I don't. I prefer playing tennis." },
+                    { q: "I like eating fish. Do you? ........ I prefer ........ (Complete: Use 'chicken')", a: "I don't. I prefer eating chicken." }
+                ]
+            },
+            {
+                id: 3,
+                titleAr: "عمل الاقتراح",
+                titleEn: "Make Suggestion",
+                pages: "صفحة 35 الى 36",
+                lesson: "Lesson 2",
+                sections: [
+                    {
+                        heading: "صيغ عمل الاقتراح (4 صيغ)",
+                        rules: [
+                            {
+                                label: "1. صيغة Let's (تنتهي بنقطة)",
+                                formula: "Let's + فعل مجرد + تكملة .",
+                                examples: [
+                                    { en: "Let's visit our cousins tonight.", ar: "دعنا نزور أولاد عمنا الليلة." }
+                                ]
+                            },
+                            {
+                                label: "2. صيغة Why not (تنتهي بعلامة استفهام)",
+                                formula: "Why not + فعل مجرد + تكملة ?",
+                                examples: [
+                                    { en: "Why not watch a film on TV?", ar: "لم لا نشاهد فلماً على التلفاز؟" }
+                                ]
+                            },
+                            {
+                                label: "3. صيغة Would you like (تأخذ to + فعل مجرد)",
+                                formula: "Would you like + to + فعل مجرد + تكملة ?",
+                                examples: [
+                                    { en: "Would you like to play football?", ar: "هل ترغب بلعب كرة القدم؟" }
+                                ]
+                            },
+                            {
+                                label: "4. صيغة How about (تأخذ فعل ينتهي بـ ing)",
+                                formula: "How about + فعل ينتهي بـ (ing) + تكملة ?",
+                                examples: [
+                                    { en: "How about going to the cinema?", ar: "ماذا عن الذهاب إلى السينما؟" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظة: للموافقة على الاقتراح (agree / accept) نستخدم أحد العبارات: (Yes, let's) أو (That's a good idea) أو (Yes, why not)."
+                ],
+                ministerialExamples: [
+                    { q: "Use 'let's' to make a suggestion to your friend to order a pizza.", a: "Let's order a pizza." },
+                    { q: "Invite your friend to come to your birthday party. (Use: 'would like')", a: "Would you like to come to my birthday party?" },
+                    { q: "Make a suggestion for your brother about where to spend the holiday. (Use: 'How about')", a: "How about watching a film?" },
+                    { q: "I'd (like / rather) learn English.", a: "rather" },
+                    { q: "I'd (like / rather) to learn English.", a: "like" },
+                    { q: "I'd like (wear / to wear) casual clothes.", a: "to wear" },
+                    { q: "How about (visit, visiting, to visit) our sick friend?", a: "visiting" },
+                    { q: "How about ........ a TV film? (a. watch b. watching c. to watches)", a: "b. watching" },
+                    { q: "How about (go) to the mall? (Correct the verb)", a: "How about going to the mall?" },
+                    { q: "How about (send) an email to our friends? (Correct)", a: "How about sending an email to our friends?" },
+                    { q: "Let's go for a picnic today. (Accept)", a: "Yes, let's." },
+                    { q: "My favourite hobby is swimming. (Agree to his preference)", a: "Yes, why not. / Yes, I'd love to." },
+                    { q: "Make suggestion to your little brother who has a toothache. (Use: 'see the dentist')", a: "Let's see the dentist. / How about seeing the dentist?" },
+                    { q: "Use 'How about' to make a suggestion to your friend to go to the beach on Friday.", a: "How about going to the beach on Friday?" },
+                    { q: "تمرين (1) صفحة (24): Where would you like (to go / go / going) this afternoon?", a: "to go" },
+                    { q: "تمرين (1) صفحة (24): How about (to go / go / going) to the park?", a: "going" },
+                    { q: "تمرين (1) صفحة (24): Why not (to go / go / going) to the fun fair?", a: "go" }
+                ]
+            },
+            {
+                id: 4,
+                titleAr: "المضارع البسيط",
+                titleEn: "Present Simple",
+                pages: "صفحة 37 الى 39",
+                lesson: "Lesson 4",
+                sections: [
+                    {
+                        heading: "1. حالة الإثبات (Affirmative)",
+                        rules: [
+                            {
+                                label: "ضمائر الجمع (I, You, We, They) + اسم جمع",
+                                formula: "فاعل (I, You, We, They) + فعل مجرد + تكملة",
+                                examples: [
+                                    { en: "I get up early every day.", ar: "أنا أستيقظ مبكراً كل يوم." },
+                                    { en: "We go to school by bus.", ar: "نحن نذهب للمدرسة بالحافلة." }
+                                ]
+                            },
+                            {
+                                label: "ضمائر المفرد (He, She, It) + اسم مفرد",
+                                formula: "فاعل (He, She, It) + فعل ينتهي بـ (s / es) الشخص الثالث + تكملة",
+                                examples: [
+                                    { en: "Huda cooks a good meal.", ar: "هدى تطبخ وجبة جيدة." }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        heading: "2. حالة النفي والاستفهام",
+                        rules: [
+                            {
+                                label: "النفي (Negative)",
+                                note: "يتم نفي المضارع البسيط بوضع (don't) مع الجمع، و (doesn't) مع المفرد قبل الفعل وحذف (s / es) إن وجدت.",
+                                examples: [
+                                    { q: "I play a computer game. (Negative)", a: "I don't play a computer game." },
+                                    { q: "We go to the park by bus. (Negative)", a: "We don't go to the park by bus." },
+                                    { q: "Ali washes his new car. (Negative)", a: "Ali doesn't wash his new car." },
+                                    { q: "Noor watches a film with her mother. (Negative)", a: "Noor doesn't watch a film with her mother." }
+                                ]
+                            },
+                            {
+                                label: "السؤال (Question)",
+                                formula: "Do (I, You, We, They) / Does (He, She, It) + فاعل + فعل مجرد (بدون s) + تكملة ?",
+                                examples: [
+                                    { q: "They go swimming. (Question)", a: "Do they go swimming?" },
+                                    { q: "You speak English. (Question)", a: "Do you speak English?" },
+                                    { q: "Ali washes his new car. (Question)", a: "Does Ali wash his new car?" },
+                                    { q: "Noor watches a film with her mother. (Question)", a: "Does Noor watch a film with her mother?" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        heading: "3. أفعال الكينونة (be) مع المضارع البسيط",
+                        rules: [
+                            {
+                                label: "تحويل (be) إلى (am / is / are)",
+                                formula: "I → am  |  He, She, It → is  |  You, We, They → are",
+                                examples: [
+                                    { q: "I (be) a doctor. (correct)", a: "I am a doctor." },
+                                    { q: "Ahmed (be) a good player. (correct)", a: "Ahmed is a good player." },
+                                    { q: "They (be) lazy boys. (correct)", a: "They are lazy boys." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظة إضافة (s / es): 1- إذا انتهى الفعل بـ (sh - ch - s - x - o) نضيف (es) مثل: wash → washes / pass → passes.",
+                    "2- إذا انتهى الفعل بحرف (y) وقبله حرف صحيح نقلب (y) إلى (i) ونضيف (es) مثل: study → studies. (حروف العلة هي: a, e, i, o, u).",
+                    "ظروف الزمان الدالة على المضارع البسيط: (every + وقت) في نهاية الجملة، وظروف التكرار: (always, usually, often, sometimes, never) وتأتي قبل الفعل الرئيسي وبعد الفاعل."
+                ],
+                ministerialExamples: [
+                    { q: "Fatima (like) grapes. (present simple)", a: "Fatima likes grapes." },
+                    { q: "Huda enjoys playing tennis. (Negative)", a: "Huda doesn't enjoy playing tennis." },
+                    { q: "Rana cooks chicken well. (Negative)", a: "Rana doesn't cook chicken well." },
+                    { q: "Rasha goes to the mall every weekend. (question)", a: "Does Rasha go to the mall every weekend?" },
+                    { q: "Nadia plays tennis well. (Question)", a: "Does Nadia play tennis well?" },
+                    { q: "Mazin visits his uncle every weekend. (Negative)", a: "Mazin doesn't visit his uncle every weekend." },
+                    { q: "Najat goes to the mall every weekend. (Question)", a: "Does Najat go to the mall every weekend?" }
+                ]
+            },
+            {
+                id: 5,
+                titleAr: "الماضي البسيط",
+                titleEn: "Past Simple",
+                pages: "صفحة 40 الى 42",
+                lesson: "Lesson 4",
+                sections: [
+                    {
+                        heading: "1. حالة الإثبات (Affirmative)",
+                        rules: [
+                            {
+                                label: "التعبير عن حدث بدأ وانتهى في الماضي",
+                                formula: "فاعل + فعل ماضي (اعتيادي يضاف له ed أو شاذ) + تكملة",
+                                examples: [
+                                    { en: "I watched TV with my family.", ar: "شاهدت التلفاز مع عائلتي. (play → played, clean → cleaned)" },
+                                    { en: "We studied Arabic last week.", ar: "درسنا اللغة العربية الأسبوع الماضي." },
+                                    { en: "Ali went to the museum by car.", ar: "ذهب علي إلى المتحف بالسيارة. (go → went)" },
+                                    { en: "Mona wrote a letter yesterday.", ar: "كتبت منى رسالة البارحة. (write → wrote)" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        heading: "2. حالة النفي والاستفهام",
+                        rules: [
+                            {
+                                label: "النفي (Negative)",
+                                note: "عند النفي نضع (didn't) قبل الفعل ونحذف المقطع (ed) من الفعل الاعتيادي، أما إذا كان شاذاً فيرجع إلى أصله (المصدر).",
+                                examples: [
+                                    { q: "I watched a film. (Negative)", a: "I didn't watch a film." },
+                                    { q: "He went to his friend's house. (Negative)", a: "He didn't go to his friend's house." },
+                                    { q: "We played computer games. (Negative)", a: "We didn't play computer games." }
+                                ]
+                            },
+                            {
+                                label: "السؤال (Question)",
+                                note: "عند السؤال نضع (Did) قبل الفاعل ونرجع الفعل إلى أصله (بدون ed أو شاذ يرجع للمصدر).",
+                                examples: [
+                                    { q: "She visited the old city. (Question)", a: "Did she visit the old city?" },
+                                    { q: "You listened to music. (Question)", a: "Did you listen to music?" },
+                                    { q: "She told them the truth. (Question)", a: "Did she tell them the truth?" }
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        heading: "3. أفعال الكينونة (be) مع الماضي البسيط",
+                        rules: [
+                            {
+                                label: "تحويل (be) إلى (was / were)",
+                                formula: "I, He, She, It → was  |  You, We, They → were",
+                                examples: [
+                                    { q: "I (be) sick yesterday. (Correct)", a: "I was sick yesterday." },
+                                    { q: "They (be) tired last night.", a: "They were tired last night." }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظات إضافة (ed): 1- إذا انتهى الفعل بحرف صحيح وقبله حرف علة واحد نضاعف الحرف الأخير ونضيف (ed) مثل: stop → stopped.",
+                    "2- إذا انتهى الفعل بحرف (y) وقبله حرف صحيح نقلب (y) إلى (i) ونضيف (ed) مثل: study → studied.",
+                    "3- إذا انتهى الفعل بحرف (e) صامت نضيف فقط (d) مثل: move → moved / arrive → arrived.",
+                    "ظروف الزمان الدالة على الماضي البسيط: (yesterday - last - ago)."
+                ],
+                ministerialExamples: [
+                    { q: "I (watch) an interesting film last night. (correct the verb)", a: "I watched an interesting film last night." },
+                    { q: "He went to school yesterday. (Negative)", a: "He didn't go to school yesterday." },
+                    { q: "They helped an old man cross the street. (Question)", a: "Did they help an old man cross the street?" },
+                    { q: "He visits his uncle every week. (use: last week)", a: "He visited his uncle last week." },
+                    { q: "The hall was empty. (Make the sentence negative)", a: "The hall wasn't empty." },
+                    { q: "It (not / rain) a lot last night.", a: "It didn't rain a lot last night." },
+                    { q: "We moved to a new house ........ (next week / every week / last week)", a: "last week" },
+                    { q: "Where (do) you go yesterday? (correct the verb)", a: "Where did you go yesterday?" },
+                    { q: "Ahmed helped his father yesterday. (Negative)", a: "Ahmed didn't help his father yesterday." },
+                    { q: "I (be) a taxi driver two years ago.", a: "I was a taxi driver two years ago." },
+                    { q: "(Did / Were) you pass your driver test last week?", a: "Did" },
+                    { q: "(Did / Was) Mustafa active at school?", a: "Was" },
+                    { q: "Farouq (be) in the north of Iraq last month. (Correct the verb)", a: "Farouq was in the north of Iraq last month." }
+                ]
+            },
+            {
+                id: 6,
+                titleAr: "جدول الأفعال الشاذة",
+                titleEn: "Irregular Verbs Table",
+                pages: "صفحة 42 الى 43",
+                lesson: "Grammar Reference",
+                isTableTopic: true,
+                verbsList: [
+                    { ar: "يكون", v1: "be", v2: "was, were", v3: "been" },
+                    { ar: "يمتلك", v1: "have", v2: "had", v3: "had" },
+                    { ar: "يشتري", v1: "buy", v2: "bought", v3: "bought" },
+                    { ar: "يعتقد", v1: "think", v2: "thought", v3: "thought" },
+                    { ar: "يخبر", v1: "tell", v2: "told", v3: "told" },
+                    { ar: "يبيع", v1: "sell", v2: "sold", v3: "sold" },
+                    { ar: "يقول", v1: "say", v2: "said", v3: "said" },
+                    { ar: "يدفع", v1: "pay", v2: "paid", v3: "paid" },
+                    { ar: "يحصل / يجعل", v1: "get", v2: "got", v3: "got" },
+                    { ar: "يبني", v1: "build", v2: "built", v3: "built" },
+                    { ar: "يصنع", v1: "make", v2: "made", v3: "made" },
+                    { ar: "يجد", v1: "find", v2: "found", v3: "found" },
+                    { ar: "ينام", v1: "sleep", v2: "slept", v3: "slept" },
+                    { ar: "يقضي", v1: "spend", v2: "spent", v3: "spent" },
+                    { ar: "يقرض", v1: "lend", v2: "lent", v3: "lent" },
+                    { ar: "يذهب", v1: "go", v2: "went", v3: "gone" },
+                    { ar: "يعمل", v1: "do", v2: "did", v3: "done" },
+                    { ar: "يعطي", v1: "give", v2: "gave", v3: "given" },
+                    { ar: "يأخذ", v1: "take", v2: "took", v3: "taken" },
+                    { ar: "يرسل", v1: "send", v2: "sent", v3: "sent" },
+                    { ar: "يسوق", v1: "drive", v2: "drove", v3: "driven" },
+                    { ar: "يتكلم", v1: "speak", v2: "spoke", v3: "spoken" },
+                    { ar: "يكتب", v1: "write", v2: "wrote", v3: "written" },
+                    { ar: "يكسر", v1: "break", v2: "broke", v3: "broken" },
+                    { ar: "يسرق", v1: "steal", v2: "stole", v3: "stolen" },
+                    { ar: "يترك / يغادر", v1: "leave", v2: "left", v3: "left" },
+                    { ar: "يصبح", v1: "become", v2: "became", v3: "became" },
+                    { ar: "يأتي", v1: "come", v2: "came", v3: "came" },
+                    { ar: "يرى", v1: "see", v2: "saw", v3: "seen" },
+                    { ar: "يركض", v1: "run", v2: "ran", v3: "run" },
+                    { ar: "يستيقظ", v1: "wake", v2: "woke", v3: "woken" },
+                    { ar: "يسبح", v1: "swim", v2: "swam", v3: "swum" },
+                    { ar: "يختار", v1: "choose", v2: "chose", v3: "chosen" },
+                    { ar: "يجلب", v1: "bring", v2: "brought", v3: "brought" },
+                    { ar: "يستطيع", v1: "can", v2: "could", v3: "could" },
+                    { ar: "يفقد / يخسر", v1: "lose", v2: "lost", v3: "lost" },
+                    { ar: "يأكل", v1: "eat", v2: "ate", v3: "eaten" },
+                    { ar: "يقف", v1: "stand", v2: "stood", v3: "stood" },
+                    { ar: "يرمي", v1: "throw", v2: "threw", v3: "thrown" },
+                    { ar: "يقطع", v1: "cut", v2: "cut", v3: "cut" },
+                    { ar: "يضع", v1: "put", v2: "put", v3: "put" },
+                    { ar: "يقرأ", v1: "read", v2: "read", v3: "read" },
+                    { ar: "يجلس", v1: "sit", v2: "sat", v3: "sat" },
+                    { ar: "يلتقي", v1: "meet", v2: "met", v3: "met" }
+                ],
+                ministerialExamples: [
+                    { q: "look, looked ; lose, ........", a: "lost" },
+                    { q: "want, wanted ; fly, ........", a: "flew" },
+                    { q: "do, did ; spend, ........", a: "spent" },
+                    { q: "look, looked ; grow, ........", a: "grew" },
+                    { q: "is, was ; try, ........", a: "tried" },
+                    { q: "do, did ; get, ........", a: "got" },
+                    { q: "is, was ; say, ........", a: "said" },
+                    { q: "do, did ; laugh, ........", a: "laughed" },
+                    { q: "look, looked ; win, ........", a: "won" },
+                    { q: "clean, cleaned ; leave, ........", a: "left" },
+                    { q: "look, looked ; worry, ........", a: "worried" },
+                    { q: "do, doing ; hit, ........", a: "hitting" },
+                    { q: "clean, cleaned ; send, ........", a: "sent" },
+                    { q: "send, sent ; arrive, ........", a: "arrived" }
+                ]
+            },
+            {
+                id: 7,
+                titleAr: "كلمات وأدوات السؤال",
+                titleEn: "Question Words & Word Order",
+                pages: "صفحة 44 الى 45",
+                lesson: "Lesson 5",
+                sections: [
+                    {
+                        heading: "معاني وأمثلة أدوات السؤال",
+                        rules: [
+                            {
+                                label: "أدوات الاستفهام الأساسية",
+                                formula: "What (ما / ماذا) | Where (أين) | When (متى) | Why (لماذا) | How (كيف)",
+                                examples: [
+                                    { en: "What did you eat at breakfast?", ar: "ماذا أكلت في الفطور؟" },
+                                    { en: "When does she wake up?", ar: "متى تستيقظ هي؟" },
+                                    { en: "Why do they always come late?", ar: "لماذا يأتون دائماً متأخرين؟" },
+                                    { en: "Where do you want to go?", ar: "أين تريد أن تذهب؟" },
+                                    { en: "How far is Basrah?", ar: "كم تبعد البصرة؟" },
+                                    { en: "How did you get to work?", ar: "كيف وصلت إلى العمل؟" },
+                                    { en: "How long did it take you to get to school?", ar: "كم استغرق منك الوقت للوصول للمدرسة؟" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "قاعدة ترتيب السؤال: أداة السؤال (إن وجدت) + فعل مساعد (do / does / did / was / were) + فاعل + فعل رئيسي + تكملة + ?"
+                ],
+                ministerialExamples: [
+                    { q: "تمرين (1) صفحة (28): new / what / you / comedy / in / play / this / character / TV / do / ?", a: "What new character do you play in this TV comedy?" },
+                    { q: "تمرين (1) صفحة (28): happy / got / you / were / the / when / part / you / ?", a: "Were you happy when you got the part?" },
+                    { q: "تمرين (1) صفحة (28): hear / the / how / news / did / you / ?", a: "How did you hear the news?" },
+                    { q: "تمرين (1) صفحة (28): play / the / how / school / did / about / you / find out / ?", a: "How did you find out about the school play?" }
+                ]
+            },
+            {
+                id: 8,
+                titleAr: "الدعوة",
+                titleEn: "Invitation",
+                pages: "صفحة 49",
+                lesson: "Lesson 7",
+                sections: [
+                    {
+                        heading: "صيغ عمل الدعوات",
+                        rules: [
+                            {
+                                label: "الصيغة الأولى (الأكثر استخداماً)",
+                                formula: "Would you like to + فعل مجرد + تكملة ?",
+                                examples: [
+                                    { en: "Would you like to come to the school graduation party?", ar: "هل ترغب بالمجيء إلى حفلة تخرج المدرسة؟" }
+                                ]
+                            },
+                            {
+                                label: "الصيغة الثانية (عند وجود اسم يوم)",
+                                formula: "Are you free on + اسم اليوم ?",
+                                examples: [
+                                    { en: "Are you free on Friday?", ar: "هل أنت متفرغ يوم الجمعة؟" }
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                notes: [
+                    "ملاحظة: الكلمات الدالة في السؤال هي (invite / invitation).",
+                    "ملاحظة: الشيء الذي تدعو إليه مثل (cinema - party - concert) تجده بعد عبارة (to the) في السؤال.",
+                    "ملاحظة التحويلات المهمة: إذا وجدنا (your) بعد (on / to) نحولها إلى (my)، ونحول أيضاً (with you) إلى (with me) عند الجواب.",
+                    "ملاحظة: عند عدم وجود فعل بعد (invite your friend to...) نقترح الفعل (come) مع الدعوات."
+                ],
+                ministerialExamples: [
+                    { q: "Invite your friend to the school graduation party. (use: would like)", a: "Would you like to come to the school graduation party?" },
+                    { q: "Invite Ali to the theatre.", a: "Would you like to come to the theatre?" },
+                    { q: "Invite your friend to a picnic on Friday. (use: free)", a: "Are you free on Friday?" },
+                    { q: "Invite your friend to have a cup of tea with you. (use: would you like)", a: "Would you like to have a cup of tea with me?" },
+                    { q: "Invite your friend to come to your brother's wedding.", a: "Would you like to come to my brother's wedding?" },
+                    { q: "Invite your friend to go with you on a picnic. (Use: 'would you like')", a: "Would you like to go with me on a picnic?" },
+                    { q: "Invite your friend to come to your birthday party. (Use 'would like')", a: "Would you like to come to my birthday party?" }
+                ]
+            }
+        ];
+
+        let currentTopicIndex = 0;
+
+        // دالة نسخ النص إلى الحافظة
+        function copyText(text) {
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            const toast = document.getElementById('copyToast');
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2000);
+        }
+
+        // زر نسخ جاهز للاستخدام في البطاقات
+        function getCopyButtonHTML(textToCopy) {
+            const escaped = textToCopy.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+            return `
+                <button onclick="copyText('${escaped}')" title="نسخ النص" class="p-1.5 rounded-lg bg-gray-800/80 hover:bg-blue-600 text-gray-400 hover:text-white transition shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+            `;
+        }
+
+        // بناء القائمة الجانبية والأزرار العلوية
+        function renderNavigation() {
+            const nav = document.getElementById('topicsNav');
+            const topPills = document.getElementById('topStepPills');
+            nav.innerHTML = '';
+            topPills.innerHTML = '';
+
+            grammarTopics.forEach((topic, idx) => {
+                const isActive = idx === currentTopicIndex;
+                
+                // عنصر القائمة الجانبية
+                const btn = document.createElement('button');
+                btn.onclick = () => selectTopic(idx);
+                btn.className = `w-full text-right p-3 rounded-xl transition flex items-start gap-3 border ${
+                    isActive 
+                    ? 'bg-blue-600/15 border-blue-500/50 text-white shadow-sm' 
+                    : 'bg-transparent border-transparent hover:bg-gray-800/60 text-gray-400 hover:text-gray-200'
+                }`;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 mt-0.5 ${
+                        isActive ? 'bg-blue-600 text-white' : 'bg-gray-800 text-gray-400'
+                    }">${topic.id}</span>
+                    <div class="flex-1 min-w-0">
+                        <div class="text-sm font-bold truncate ${isActive ? 'text-blue-300' : ''}">${topic.titleAr}</div>
+                        <div class="text-xs text-gray-500 en-text truncate block">${topic.titleEn}</div>
+                        <div class="text-[11px] text-amber-400/90 mt-1 font-medium">${topic.pages}</div>
+                    </div>
+                `;
+                nav.appendChild(btn);
+
+                // زر سريع في الأعلى
+                const pill = document.createElement('button');
+                pill.onclick = () => selectTopic(idx);
+                pill.className = `px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap transition flex items-center gap-1.5 ${
+                    isActive
+                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/20'
+                    : 'bg-darkcard text-gray-400 hover:bg-gray-800 hover:text-gray-200 border border-darkborder'
+                }`;
+                pill.innerHTML = `<span>${topic.id}.</span> <span>${topic.titleAr}</span>`;
+                topPills.appendChild(pill);
+            });
+
+            // تحديث شريط التقدم
+            const progressPct = ((currentTopicIndex + 1) / grammarTopics.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPct}%`;
+            document.getElementById('progressText').textContent = `${currentTopicIndex + 1} / ${grammarTopics.length}`;
+            document.getElementById('bottomIndicator').textContent = `القسم ${currentTopicIndex + 1} من ${grammarTopics.length} (${grammarTopics[currentTopicIndex].pages})`;
+
+            // تفعيل/تعطيل أزرار السابق والتالي
+            document.getElementById('prevBtn').disabled = currentTopicIndex === 0;
+            document.getElementById('nextBtn').disabled = currentTopicIndex === grammarTopics.length - 1;
+        }
+
+        // عرض محتوى الموضوع المحدد
+        function renderTopicContent() {
+            const topic = grammarTopics[currentTopicIndex];
+            const container = document.getElementById('lessonContainer');
+
+            let html = `
+                <!-- رأس بطاقة الموضوع -->
+                <div class="bg-gradient-to-l from-darkcard to-[#131c31] border border-darkborder rounded-2xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                        <div class="flex items-center gap-2">
+                            <span class="px-3 py-1 rounded-lg bg-blue-600/20 text-blue-400 border border-blue-500/30 text-xs font-bold">
+                                الموضوع رقم (${topic.id})
+                            </span>
+                            <span class="px-3 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/30 text-xs font-bold">
+                                ${topic.pages}
+                            </span>
+                        </div>
+                        <span class="text-xs font-semibold text-gray-400 bg-gray-800/80 px-3 py-1 rounded-lg en-text">
+                            ${topic.lesson}
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-1">${topic.titleAr}</h2>
+                    <p class="text-base sm:text-lg font-semibold text-blue-400 en-text">${topic.titleEn}</p>
+                </div>
+            `;
+
+            // إذا كان الموضوع هو جدول الأفعال الشاذة
+            if (topic.isTableTopic) {
+                html += `
+                    <div class="bg-darkcard border border-darkborder rounded-2xl overflow-hidden shadow-lg">
+                        <div class="p-4 border-b border-darkborder bg-gray-900/50 flex items-center justify-between">
+                            <h3 class="font-bold text-white flex items-center gap-2">
+                                <span class="w-2 h-2 rounded-full bg-blue-500"></span>
+                                جدول تصاريف الأفعال الشاذة (V1 / V2 / V3)
+                            </h3>
+                            <span class="text-xs text-gray-400">${topic.verbsList.length} فعل</span>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm text-right">
+                                <thead class="bg-gray-900/80 text-gray-300 border-b border-darkborder">
+                                    <tr>
+                                        <th class="py-3 px-4 font-bold">المعنى</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Infinitive / V1</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Past Simple / V2</th>
+                                        <th class="py-3 px-4 font-bold en-text text-left">Past Participle / V3</th>
+                                        <th class="py-3 px-4 text-center">نسخ</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-gray-800/70">
+                                    ${topic.verbsList.map(v => `
+                                        <tr class="hover:bg-gray-800/40 transition">
+                                            <td class="py-2.5 px-4 text-gray-300 font-medium">${v.ar}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-blue-300">${v.v1}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-emerald-400">${v.v2}</td>
+                                            <td class="py-2.5 px-4 en-text text-left font-semibold text-amber-300">${v.v3}</td>
+                                            <td class="py-2.5 px-4 text-center">
+                                                ${getCopyButtonHTML(`${v.v1} - ${v.v2} - ${v.v3}`)}
+                                            </td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // عرض الأقسام والقواعد
+                topic.sections.forEach(sec => {
+                    html += `
+                        <div class="bg-darkcard border border-darkborder rounded-2xl p-5 sm:p-6 shadow-lg space-y-5">
+                            <h3 class="text-lg sm:text-xl font-bold text-blue-400 border-b border-gray-800 pb-3 flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                                ${sec.heading}
+                            </h3>
+                            <div class="space-y-4">
+                    `;
+
+                    sec.rules.forEach(rule => {
+                        html += `
+                            <div class="formula-box rounded-xl p-4 space-y-3">
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-sm font-bold text-amber-400">${rule.label}</span>
+                                    ${rule.formula ? getCopyButtonHTML(rule.formula) : ''}
+                                </div>
+                                ${rule.formula ? `
+                                    <div class="bg-gray-950/70 border border-gray-800 rounded-lg p-3 text-sm sm:text-base font-bold text-white tracking-wide">
+                                        ${rule.formula}
+                                    </div>
+                                ` : ''}
+                                ${rule.note ? `
+                                    <p class="text-sm text-gray-300 leading-relaxed bg-gray-900/50 p-3 rounded-lg border border-gray-800/80">
+                                        ${rule.note}
+                                    </p>
+                                ` : ''}
+                                ${rule.examples && rule.examples.length > 0 ? `
+                                    <div class="space-y-2 pt-1">
+                                        <span class="text-xs font-bold text-gray-400 block">أمثلة توضيحية:</span>
+                                        ${rule.examples.map(ex => {
+                                            if (ex.q) {
+                                                return `
+                                                    <div class="bg-gray-900/90 border border-gray-800 rounded-lg p-3 flex items-start justify-between gap-3">
+                                                        <div class="space-y-1.5 flex-1">
+                                                            <div class="en-block text-sm text-gray-200 font-medium">${ex.q}</div>
+                                                            <div class="en-block text-sm text-emerald-400 font-bold flex items-center gap-1.5">
+                                                                <span>✓</span> <span>${ex.a}</span>
+                                                            </div>
+                                                        </div>
+                                                        ${getCopyButtonHTML(`${ex.q}\nالجواب: ${ex.a}`)}
+                                                    </div>
+                                                `;
+                                            } else {
+                                                return `
+                                                    <div class="bg-gray-900/90 border border-gray-800 rounded-lg p-3 flex items-center justify-between gap-3">
+                                                        <div>
+                                                            <div class="en-block text-sm sm:text-base text-white font-semibold">${ex.en}</div>
+                                                            <div class="text-xs text-gray-400 mt-0.5">${ex.ar}</div>
+                                                        </div>
+                                                        ${getCopyButtonHTML(ex.en)}
+                                                    </div>
+                                                `;
+                                            }
+                                        }).join('')}
+                                    </div>
+                                ` : ''}
+                            </div>
+                        `;
+                    });
+
+                    html += `</div></div>`;
+                });
+            }
+
+            // الملاحظات المهمة
+            if (topic.notes && topic.notes.length > 0) {
+                html += `
+                    <div class="bg-amber-950/20 border border-amber-500/30 rounded-2xl p-5 space-y-2.5">
+                        <h4 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            ملاحظات وقواعد ذهبية
+                        </h4>
+                        <ul class="space-y-2 text-sm text-gray-200 list-disc list-inside leading-relaxed">
+                            ${topic.notes.map(n => `<li>${n}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+            }
+
+            // الأمثلة الوزارية والتمارين مع الحلول المباشرة
+            if (topic.ministerialExamples && topic.ministerialExamples.length > 0) {
+                const allExamplesText = topic.ministerialExamples.map((m, i) => `${i + 1}. ${m.q}\nAns: ${m.a}`).join('\n\n');
+                html += `
+                    <div class="bg-darkcard border border-darkborder rounded-2xl p-5 sm:p-6 shadow-lg space-y-4">
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-800 pb-3">
+                            <h3 class="text-lg font-bold text-emerald-400 flex items-center gap-2">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                الأمثلة الوزارية والتمارين (محلولة مباشرة)
+                            </h3>
+                            <button onclick="copyText(\`${allExamplesText.replace(/`/g, '\\`')}\`)" class="text-xs bg-gray-800 hover:bg-blue-600 text-gray-200 hover:text-white px-3 py-1.5 rounded-lg transition flex items-center gap-1.5 font-bold">
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                                نسخ جميع الأمثلة
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 gap-3">
+                            ${topic.ministerialExamples.map((ex, i) => `
+                                <div class="ministerial-card rounded-xl p-4 flex items-start justify-between gap-3">
+                                    <div class="space-y-2 flex-1">
+                                        <div class="flex items-start gap-2.5">
+                                            <span class="w-6 h-6 rounded-md bg-gray-800 text-gray-400 text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                                            <p class="en-block text-sm sm:text-base text-gray-100 font-medium leading-relaxed">${ex.q}</p>
+                                        </div>
+                                        <div class="pr-8">
+                                            <div class="inline-flex items-center gap-2 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-lg">
+                                                <span class="text-xs font-bold text-emerald-400">الحل:</span>
+                                                <span class="en-text text-sm sm:text-base font-bold text-emerald-300">${ex.a}</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    ${getCopyButtonHTML(`${ex.q}\nالحل: ${ex.a}`)}
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // اختيار موضوع محدد
+        function selectTopic(index) {
+            currentTopicIndex = index;
+            renderNavigation();
+            renderTopicContent();
+            closeMobileSidebar();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // التنقل التالي / السابق
+        function navigateTopic(step) {
+            const newIndex = currentTopicIndex + step;
+            if (newIndex >= 0 && newIndex < grammarTopics.length) {
+                selectTopic(newIndex);
+            }
+        }
+
+        // البحث الفوري في المواضيع والأمثلة
+        function handleSearch(query) {
+            const q = query.trim().toLowerCase();
+            if (!q) {
+                renderTopicContent();
+                return;
+            }
+
+            const container = document.getElementById('lessonContainer');
+            let resultsHTML = `
+                <div class="bg-blue-950/30 border border-blue-500/30 rounded-xl p-4 mb-4 flex items-center justify-between">
+                    <span class="text-sm font-bold text-blue-300">نتائج البحث عن: "${query}"</span>
+                    <button onclick="clearSearch()" class="text-xs bg-gray-800 hover:bg-gray-700 px-3 py-1 rounded-lg text-gray-300">إغلاق البحث</button>
+                </div>
+            `;
+
+            let foundCount = 0;
+
+            grammarTopics.forEach((topic, idx) => {
+                const titleMatch = topic.titleAr.toLowerCase().includes(q) || topic.titleEn.toLowerCase().includes(q);
+                const matchingExamples = (topic.ministerialExamples || []).filter(ex => 
+                    ex.q.toLowerCase().includes(q) || ex.a.toLowerCase().includes(q)
+                );
+
+                if (titleMatch || matchingExamples.length > 0) {
+                    foundCount++;
+                    resultsHTML += `
+                        <div class="bg-darkcard border border-darkborder rounded-2xl p-5 space-y-3 mb-4">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <span class="text-xs text-amber-400 font-bold">${topic.pages}</span>
+                                    <h3 class="text-lg font-bold text-white">${topic.id}. ${topic.titleAr} <span class="text-sm text-blue-400 en-text">(${topic.titleEn})</span></h3>
+                                </div>
+                                <button onclick="clearSearch(); selectTopic(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white">
+                                    فتح القسم
+                                </button>
+                            </div>
+                            ${matchingExamples.length > 0 ? `
+                                <div class="space-y-2 pt-2 border-t border-gray-800">
+                                    ${matchingExamples.map(ex => `
+                                        <div class="bg-gray-900/90 p-3 rounded-xl border border-gray-800 flex items-start justify-between gap-2">
+                                            <div>
+                                                <div class="en-block text-sm text-gray-200">${ex.q}</div>
+                                                <div class="en-block text-sm text-emerald-400 font-bold mt-1">✓ ${ex.a}</div>
+                                            </div>
+                                            ${getCopyButtonHTML(`${ex.q}\nالحل: ${ex.a}`)}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    `;
+                }
+            });
+
+            if (foundCount === 0) {
+                resultsHTML += `
+                    <div class="text-center py-12 bg-darkcard rounded-2xl border border-darkborder">
+                        <p class="text-gray-400 font-bold">لم يتم العثور على نتائج مطابقة لـ "${query}"</p>
+                    </div>
+                `;
+            }
+
+            container.innerHTML = resultsHTML;
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            document.getElementById('mobileSearchInput').value = '';
+            renderTopicContent();
+        }
+
+        // التحكم بالقائمة الجانبية للموبايل
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebarOverlay');
+
+        function openMobileSidebar() {
+            sidebar.classList.remove('translate-x-full');
+            overlay.classList.remove('hidden');
+        }
+
+        function closeMobileSidebar() {
+            sidebar.classList.add('translate-x-full');
+            overlay.classList.add('hidden');
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', openMobileSidebar);
+        document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileSidebar);
+        overlay.addEventListener('click', closeMobileSidebar);
+
+        document.getElementById('searchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+        document.getElementById('mobileSearchInput').addEventListener('input', (e) => handleSearch(e.target.value));
+
+        // التهيئة الأولية عند التحميل
+        window.onload = () => {
+            renderNavigation();
+            renderTopicContent();
+        };
+    </script>
+</body>
+</html>
